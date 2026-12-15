@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "block-press-shell-v1";
+const CACHE_NAME = "block-press-shell-v2";
 const SHELL_FILES = [
   "./",
   "./index.html",

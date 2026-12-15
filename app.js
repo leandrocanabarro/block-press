@@ -13,14 +13,14 @@
   };
   const copy = {
     pt: {
-      edition: "EDIÇÃO DE JOGO 01", languageLabel: "Idioma",
+      languageLabel: "Idioma",
       eyebrow: "A PRÓXIMA IMPRESSÃO É SUA", titleLineOne: "COMPONHA.", titleLineTwo: "SOLTE.",
       introNote: "Uma peça por vez. Encaixe as formas, limpe as linhas e mantenha a prensa em movimento.",
       pressLabel: "PRENSA", ready: "PRONTA", playing: "EM MOVIMENTO", paused: "PAUSADA", gameOver: "FIM DE JOGO",
       boardSpec: "10 COLUNAS / 20 LINHAS", hold: "RESERVA", holdHint: "Pressione C para guardar",
       level: "NÍVEL", lines: "LINHAS", score: "PONTOS", best: "RECORDE", next: "NA SEQUÊNCIA",
       boardCaption: "FORMA EM PROGRESSO",
-      tSpin: "T-SPIN", tSpinMini: "T-SPIN MINI", tetris: "TETRIS",
+      tSpin: "T-SPIN", tSpinMini: "T-SPIN MINI", fourLines: "4 LINHAS",
       combo: "COMBO", backToBack: "SEGUIDO", lineOne: "LINHA", lineMany: "LINHAS",
       keyboardHint: "SETAS MOVER <span>/</span> Z X GIRAR <span>/</span> C RESERVA <span>/</span> ESPAÇO SOLTAR <span>/</span> P PAUSAR",
       start: "JOGAR", pause: "PAUSAR", resume: "RETOMAR", restart: "RECOMEÇAR", drop: "SOLTAR",
@@ -33,19 +33,19 @@
       overTitle: "Prova concluída.", overText: "Pontuação final: {score}. Mais uma rodada?",
       overlayStart: "COMEÇAR A JOGAR", overlayResume: "VOLTAR AO JOGO", overlayRestart: "NOVA RODADA",
       footerNote: "FEITO PARA A PRÓXIMA JOGADA", storageError: "O recorde local não está disponível neste navegador.",
-      boardAria: "Tabuleiro de Tetris. Use as setas para mover, Z e X para girar, C para guardar, espaço para soltar e P para pausar.",
+      boardAria: "Tabuleiro do Block Press. Use as setas para mover, Z e X para girar, C para guardar, espaço para soltar e P para pausar.",
       holdAria: "Peça guardada", nextAria: "Próximas cinco peças",
       actionNames: { left: "Mover para a esquerda", right: "Mover para a direita", down: "Descer peça", rotateCCW: "Girar para a esquerda", rotateCW: "Girar para a direita", hold: "Guardar peça", drop: "Soltar peça", pause: "Pausar jogo" }
     },
     en: {
-      edition: "GAME EDITION 01", languageLabel: "Language",
+      languageLabel: "Language",
       eyebrow: "THE NEXT IMPRESSION IS YOURS", titleLineOne: "COMPOSE.", titleLineTwo: "RELEASE.",
       introNote: "One piece at a time. Fit the shapes, clear the lines, and keep the press moving.",
       pressLabel: "PRESS", ready: "READY", playing: "IN MOTION", paused: "PAUSED", gameOver: "GAME OVER",
       boardSpec: "10 COLUMNS / 20 ROWS", hold: "HOLD", holdHint: "Press C to hold",
       level: "LEVEL", lines: "LINES", score: "SCORE", best: "BEST", next: "UP NEXT",
       boardCaption: "FORM IN PROGRESS",
-      tSpin: "T-SPIN", tSpinMini: "T-SPIN MINI", tetris: "TETRIS",
+      tSpin: "T-SPIN", tSpinMini: "T-SPIN MINI", fourLines: "4 LINES",
       combo: "COMBO", backToBack: "BACK-TO-BACK", lineOne: "LINE", lineMany: "LINES",
       keyboardHint: "ARROWS MOVE <span>/</span> Z X ROTATE <span>/</span> C HOLD <span>/</span> SPACE DROP <span>/</span> P PAUSE",
       start: "PLAY", pause: "PAUSE", resume: "RESUME", restart: "RESTART", drop: "DROP",
@@ -58,7 +58,7 @@
       overTitle: "Proof complete.", overText: "Final score: {score}. One more round?",
       overlayStart: "START PLAYING", overlayResume: "RETURN TO GAME", overlayRestart: "NEW ROUND",
       footerNote: "MADE FOR THE NEXT MOVE", storageError: "Local records are unavailable in this browser.",
-      boardAria: "Tetris board. Use the arrow keys to move, Z and X to rotate, C to hold, Space to drop, and P to pause.",
+      boardAria: "Block Press board. Use the arrow keys to move, Z and X to rotate, C to hold, Space to drop, and P to pause.",
       holdAria: "Held piece", nextAria: "Next five pieces",
       actionNames: { left: "Move left", right: "Move right", down: "Drop piece one row", rotateCCW: "Rotate counterclockwise", rotateCW: "Rotate clockwise", hold: "Hold piece", drop: "Hard drop", pause: "Pause game" }
     }
@@ -196,7 +196,7 @@
   function formatEvent(event) {
     const parts = [];
     if (event.spin) parts.push(t(event.spin === "mini" ? "tSpinMini" : "tSpin"));
-    else if (event.lines === 4) parts.push(t("tetris"));
+    else if (event.lines === 4) parts.push(t("fourLines"));
     else if (event.lines > 0) {
       parts.push(`${event.lines} ${t(event.lines === 1 ? "lineOne" : "lineMany")}`);
     }

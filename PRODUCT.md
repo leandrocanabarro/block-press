@@ -16,7 +16,7 @@ Not yet specified. The game is intended to be played in a web browser.
 
 ## Product Purpose
 
-A browser-based Tetris game, playable in Portuguese and English.
+A browser-based falling-block game, playable in Portuguese and English.
 
 ## Capabilities and Constraints
 

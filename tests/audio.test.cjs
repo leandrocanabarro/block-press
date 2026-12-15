@@ -5,7 +5,7 @@ const vm = require("node:vm");
 
 const app = fs.readFileSync(require.resolve("../app.js"), "utf8");
 
-function setup(AudioContext) {
+function setup(AudioContext, lineClear = 0) {
   const elements = new Map();
   function element(id) {
     if (!elements.has(id)) {
@@ -17,6 +17,7 @@ function setup(AudioContext) {
         setAttribute(name, value) { attributes[name] = value; },
         getAttribute(name) { return attributes[name]; },
         click() { listeners.click(); },
+        change(value) { listeners.change({ target: { value } }); },
         focus() {},
         getContext() { return { scale() {}, clearRect() {} }; }
       });
@@ -31,7 +32,7 @@ function setup(AudioContext) {
       this.hold = null; this.lastEvent = null; this.gameOver = false;
     }
     rotate() { return true; }
-    hardDrop() { this.lastEvent = { lines: 0 }; }
+    hardDrop() { this.lastEvent = { lines: lineClear, message: lineClear > 0 }; }
   }
   const window = {
     TetrisEngine: { TetrisEngine: Engine, SHAPES: {} },
@@ -84,4 +85,14 @@ test("unavailable audio is reported without stopping the game", () => {
   assert.match(app.element("sound-notice").textContent, /áudio não está disponível/);
   assert.equal(app.element("sound-button").getAttribute("aria-pressed"), "false");
   assert.equal(app.element("phase-label").textContent, "EM MOVIMENTO");
+});
+
+test("four-line clears use neutral labels in both languages", () => {
+  for (const [language, expected] of [["pt", "4 LINHAS"], ["en", "4 LINES"]]) {
+    const app = setup(undefined, 4);
+    app.element("language-select").change(language);
+    app.element("start-button").click();
+    app.key(" ");
+    assert.equal(app.element("event-label").textContent, expected);
+  }
 });

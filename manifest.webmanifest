@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Block Press — Tetris",
+  "name": "Block Press",
   "short_name": "Block Press",
-  "description": "Uma partida de Tetris em uma prensa tipográfica.",
+  "description": "Um jogo de blocos em queda em uma prensa tipográfica.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

@@ -103,9 +103,9 @@ test("consecutive line clears add combo points and level up at ten lines", () =>
   assert.equal(game.score, 400);
 });
 
-test("back-to-back tetrises award the bonus once the chain is established", () => {
+test("back-to-back four-line clears award the bonus once the chain is established", () => {
   const game = makeEngine();
-  const clearTetris = () => {
+  const clearFourLines = () => {
     game.current = { type: "I", rotation: 1, x: 4, y: 18 };
     for (let y = 18; y < 22; y += 1) {
       for (let x = 0; x < COLS; x += 1) {
@@ -114,10 +114,11 @@ test("back-to-back tetrises award the bonus once the chain is established", () =
     }
     game.lock();
   };
-  clearTetris();
+  clearFourLines();
   assert.equal(game.score, 800);
   assert.equal(game.lastEvent.backToBack, false);
-  clearTetris();
+  assert.equal(game.lastEvent.message, "4 LINES");
+  clearFourLines();
   assert.equal(game.score, 2050);
   assert.equal(game.lastEvent.backToBack, true);
 });

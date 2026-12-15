@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f2e9">
-    <meta name="description" content="Um jogo de Tetris em uma prensa tipográfica em movimento.">
-    <title>Block Press — Tetris</title>
+    <meta name="description" content="Um jogo de blocos em queda em uma prensa tipográfica em movimento.">
+    <title>Block Press</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -24,7 +24,6 @@
           <img class="wordmark-mark" src="favicon.svg" alt="">
           <span class="wordmark-text">BLOCK<span>PRESS</span></span>
         </a>
-        <div class="edition" data-l10n="edition">EDIÇÃO DE JOGO 01</div>
         <div class="header-actions">
           <button class="sound-button" id="sound-button" type="button" aria-pressed="true" aria-label="Desativar som">SOM: LIGADO</button>
           <label class="language-picker">
@@ -48,7 +47,7 @@
           <p class="intro-note" data-l10n="introNote">Uma peça por vez. Encaixe as formas, limpe as linhas e mantenha a prensa em movimento.</p>
         </section>
 
-        <section class="game-shell" aria-label="Tetris">
+        <section class="game-shell" aria-label="Block Press">
           <div class="game-topline">
             <div class="press-status">
               <span class="status-square" aria-hidden="true"></span>
@@ -85,7 +84,7 @@
             <section class="board-column" aria-label="Área de jogo">
               <div class="board-frame">
                 <canvas id="game-board" width="320" height="640" tabindex="0" role="img"
-                  aria-label="Tabuleiro de Tetris. Use as setas para mover, Z e X para girar, C para guardar, espaço para soltar e P para pausar."></canvas>
+                  aria-label="Tabuleiro do Block Press. Use as setas para mover, Z e X para girar, C para guardar, espaço para soltar e P para pausar."></canvas>
                 <div class="board-overlay" id="board-overlay">
                   <p class="overlay-index" id="overlay-index">FOLHA 01 / EM ESPERA</p>
                   <h2 id="overlay-title">A prensa<br>está pronta.</h2>
@@ -166,7 +165,7 @@
       </main>
 
       <footer class="page-footer">
-        <span>BLOCK PRESS <span class="footer-divider">/</span> TETRIS</span>
+        <span>BLOCK PRESS</span>
         <span data-l10n="footerNote">FEITO PARA A PRÓXIMA JOGADA</span>
       </footer>
     </div>

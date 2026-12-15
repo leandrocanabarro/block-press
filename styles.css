@@ -67,7 +67,7 @@ a:focus-visible {
 .masthead {
   min-height: 76px;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto;
   align-items: center;
   border-bottom: 1px solid var(--ink);
 }
@@ -101,7 +101,6 @@ a:focus-visible {
   color: var(--blue);
 }
 
-.edition,
 .eyebrow,
 .board-spec,
 .section-heading h2,
@@ -118,10 +117,6 @@ a:focus-visible {
   font-weight: 750;
   letter-spacing: .12em;
   line-height: 1.4;
-}
-
-.edition {
-  color: var(--ink-soft);
 }
 
 .header-actions {
@@ -568,11 +563,6 @@ h1 {
   font-size: 9px;
 }
 
-.footer-divider {
-  padding: 0 4px;
-  color: var(--orange);
-}
-
 .touch-controls {
   display: none;
 }
@@ -636,11 +626,6 @@ h1 {
 
   .masthead {
     min-height: 64px;
-    grid-template-columns: 1fr auto;
-  }
-
-  .edition {
-    display: none;
   }
 
   .intro {

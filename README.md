@@ -1,6 +1,6 @@
 # Block Press
 
-Um jogo de Tetris para navegador, em português e inglês, com visual inspirado em uma prensa tipográfica. Feito com HTML, CSS e JavaScript, sem framework ou servidor.
+Um jogo de blocos em queda para navegador, em português e inglês, com visual inspirado em uma prensa tipográfica. Feito com HTML, CSS e JavaScript, sem framework ou servidor.
 
 ![Block Press durante uma partida, com tabuleiro, pontuação e próximas peças](assets/screenshot.png)
 

@@ -261,7 +261,7 @@
         if (this.combo > 0) points += 50 * this.combo * oldLevel;
         if (difficult) this.backToBack = true;
         else this.backToBack = false;
-        if (count === 4) message = "TETRIS";
+        if (count === 4) message = "4 LINES";
         else if (count > 0 && !message) message = `${count} LINE${count === 1 ? "" : "S"}`;
         if (this.combo > 0) message += `${message ? " · " : ""}COMBO ${this.combo}`;
         if (continuesBackToBack) message += `${message ? " · " : ""}BACK-TO-BACK`;
