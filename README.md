@@ -49,6 +49,12 @@ node --test tests/*.test.cjs
 
 Em **Settings → Pages**, selecione **GitHub Actions** como fonte. O workflow **Deploy static site to GitHub Pages** publica os arquivos da raiz a cada push em `main` e também pode ser executado manualmente na aba **Actions**.
 
+## Releases
+
+Cada pull request mesclado em `main` gera uma tag e uma release no GitHub, com notas geradas automaticamente. A primeira versão será `v0.1.0`. Nas próximas, adicione a label `release:major` ou `release:minor` ao PR antes do merge para incrementar o componente correspondente; sem essas labels, a versão patch é incrementada. Se ambas estiverem presentes, prevalece `release:major`. As labels devem ser criadas no repositório antes de serem usadas.
+
+Se o workflow **Release** falhar, corrija a causa e execute novamente o mesmo workflow na aba **Actions**; a tag criada para aquele PR será reutilizada. O workflow requer permissão de escrita em conteúdo do repositório.
+
 ## Tipografia
 
 Os títulos e números usam Barlow Condensed Black, distribuída sob a [SIL Open Font License](assets/fonts/OFL.txt); a fonte é servida pelo próprio projeto.
