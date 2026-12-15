@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("assets/fonts/BarlowCondensed-Black.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --paper: #f5f2e9;
@@ -10,7 +18,7 @@
   --lime: #c5e33b;
   --white: #fffdf6;
   --body: "Helvetica Neue", Arial, sans-serif;
-  --display: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
 }
 
 * {
@@ -128,6 +136,28 @@ a:focus-visible {
   gap: 12px;
 }
 
+.sound-button {
+  min-height: 42px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sound-button:hover {
+  color: var(--blue);
+}
+
+.sound-notice {
+  margin: 12px 0 0;
+  color: var(--ink);
+  font-size: 13px;
+}
+
 .language-picker {
   position: relative;
 }
@@ -212,7 +242,7 @@ h1 {
   font-family: var(--display);
   font-size: clamp(62px, 9.4vw, 132px);
   font-weight: 900;
-  letter-spacing: -.075em;
+  letter-spacing: -.03em;
   line-height: .76;
 }
 
@@ -362,7 +392,7 @@ h1 {
   font-size: 72px;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -.065em;
+  letter-spacing: -.03em;
   line-height: .95;
 }
 
@@ -427,7 +457,7 @@ h1 {
   font-family: var(--display);
   font-size: clamp(32px, 5vw, 48px);
   font-weight: 900;
-  letter-spacing: -.055em;
+  letter-spacing: -.03em;
   line-height: .95;
 }
 
@@ -480,7 +510,7 @@ h1 {
   font-size: clamp(42px, 5vw, 68px);
   font-weight: 900;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -.07em;
+  letter-spacing: -.03em;
   line-height: .95;
 }
 
@@ -815,6 +845,11 @@ h1 {
 
   .header-actions {
     gap: 7px;
+  }
+
+  .sound-button {
+    font-size: 9px;
+    letter-spacing: 0;
   }
 
   .primary-button {

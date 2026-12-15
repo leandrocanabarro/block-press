@@ -1,1 +1,46 @@
-# tetris
+# Block Press
+
+Um jogo de Tetris para navegador, em português e inglês, com visual inspirado em uma prensa tipográfica. Feito com HTML, CSS e JavaScript, sem framework ou servidor.
+
+## Jogar localmente
+
+Na raiz do projeto, inicie um servidor estático, por exemplo:
+
+```sh
+python3 -m http.server 8000
+```
+
+Abra [http://localhost:8000](http://localhost:8000). Não é necessário instalar dependências.
+
+## Controles
+
+| Ação | Teclado |
+| --- | --- |
+| Mover | Setas esquerda e direita |
+| Descer | Seta para baixo |
+| Girar | X ou seta para cima (horário); Z (anti-horário) |
+| Guardar peça | C ou Shift |
+| Soltar | Espaço |
+| Pausar ou retomar | P ou Esc |
+
+Em telas estreitas, use também os botões táteis. O seletor no cabeçalho troca o idioma; o botão de som ativa ou silencia os efeitos. Os efeitos são sintetizados com a Web Audio API após uma interação, sem arquivos de áudio ou pacote adicional. Se o navegador não oferecer áudio, o jogo continua funcionando em silêncio.
+
+## Regras e recursos
+
+O jogo usa saco de sete peças, rotação SRS com wall kicks, reserva, fila de cinco peças, projeção de queda, pontuação, níveis, T-spins, combos e bônus consecutivos. O recorde e o idioma ficam no `localStorage` do navegador. Ao trocar de aba, a partida é pausada.
+
+## Testes
+
+Com Node.js instalado:
+
+```sh
+node --test tests/*.test.cjs
+```
+
+## Publicar no GitHub Pages
+
+Em **Settings → Pages**, selecione **GitHub Actions** como fonte. O workflow **Deploy static site to GitHub Pages** publica os arquivos da raiz a cada push em `main` e também pode ser executado manualmente na aba **Actions**.
+
+## Tipografia
+
+Os títulos e números usam Barlow Condensed Black, distribuída sob a [SIL Open Font License](assets/fonts/OFL.txt); a fonte é servida pelo próprio projeto.

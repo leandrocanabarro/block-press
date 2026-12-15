@@ -20,6 +20,7 @@
         </a>
         <div class="edition" data-l10n="edition">EDIÇÃO DE JOGO 01</div>
         <div class="header-actions">
+          <button class="sound-button" id="sound-button" type="button" aria-pressed="true" aria-label="Desativar som">SOM: LIGADO</button>
           <label class="language-picker">
             <span class="visually-hidden" data-l10n="languageLabel">Idioma</span>
             <select id="language-select" aria-label="Idioma">
@@ -32,6 +33,7 @@
       </header>
 
       <main>
+        <p class="sound-notice" id="sound-notice" role="status" hidden></p>
         <section class="intro" aria-labelledby="page-title">
           <div class="intro-copy">
             <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-l10n="eyebrow">A PRÓXIMA IMPRESSÃO É SUA</span></p>

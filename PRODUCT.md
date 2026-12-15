@@ -22,7 +22,7 @@ A browser-based Tetris game, playable in Portuguese and English.
 
 - Modern gameplay: SRS rotation and wall kicks, hold, a five-piece queue, ghost piece, hard and soft drop, levels, T-spins, combos, local high score, pause, and touch controls.
 - The interface has a Portuguese/English language selector.
-- No framework, backend, or audio is in scope.
+- No framework or backend. Optional synthesized audio provides game feedback without a package or external service.
 - Publish as a static site on GitHub Pages using GitHub Actions.
 - The approved visual direction is a kinetic letterpress, with the playfield as the focal composition.
 

@@ -13,7 +13,7 @@ The board stays clear and high contrast. Piece colors are flat ink blocks, each 
 
 ## Typography
 
-The hierarchy is built from compact uppercase labels, assertive oversized headings, and tabular score numerals. The stylesheet prefers a locally available narrow sans face and falls back to a system sans stack; no third-party typeface or font download is required.
+The hierarchy is built from compact uppercase labels, assertive oversized headings, and tabular score numerals. Self-hosted Barlow Condensed Black gives headings and scores their letterpress character, while the system sans stack keeps supporting text readable. The font is licensed under the SIL Open Font License.
 
 ## Layout and components
 
@@ -28,6 +28,7 @@ The hierarchy is built from compact uppercase labels, assertive oversized headin
 - Keyboard controls remain available at all widths; touch controls supplement them.
 - Canvas regions have accessible names, controls have visible focus, and line-clear motion is skipped when `prefers-reduced-motion` is enabled.
 - Interaction feedback is immediate. The brief paper-pull animation is reserved for clearing a line.
+- Short synthesized sounds accompany game actions; a keyboard-accessible control turns them off.
 
 ## Implementation note
 

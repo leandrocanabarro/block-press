@@ -4,7 +4,7 @@
 
 - **Job and audience:** Give browser players a fast, legible Tetris session. The specific audience is unconfirmed; the experience must work for first-time and returning players.
 - **Outcome and proof:** Players can start, understand the current state, and control a complete modern Tetris game. The playable board and responsive controls demonstrate the product.
-- **Scope and boundaries:** Static HTML, CSS, and vanilla JavaScript; PT/EN; desktop keyboard and mobile touch; no server, framework, or audio.
+- **Scope and boundaries:** Static HTML, CSS, and vanilla JavaScript; PT/EN; desktop keyboard and mobile touch; synthesized optional audio; no server or framework.
 - **States and interaction:** Ready, playing, paused, and game over. Hold, a five-piece queue, SRS movement/rotation, ghost piece, drops, scoring, levels, T-spins, combos, local best, and responsive controls.
 - **Constraints:** Deploy on GitHub Pages through Actions. Audience details and accessibility requirements beyond responsive, keyboard-operable controls remain open.
 

@@ -24,6 +24,8 @@
       combo: "COMBO", backToBack: "SEGUIDO", lineOne: "LINHA", lineMany: "LINHAS",
       keyboardHint: "SETAS MOVER <span>/</span> Z X GIRAR <span>/</span> C RESERVA <span>/</span> ESPAÇO SOLTAR <span>/</span> P PAUSAR",
       start: "JOGAR", pause: "PAUSAR", resume: "RETOMAR", restart: "RECOMEÇAR", drop: "SOLTAR",
+      soundOn: "SOM: LIGADO", soundOff: "SOM: DESLIGADO", muteSound: "Desativar som", enableSound: "Ativar som",
+      soundError: "O áudio não está disponível neste navegador.",
       left: "ESQUERDA", right: "DIREITA", down: "DESCER", rotate: "GIRAR",
       startIndex: "FOLHA 01 / EM ESPERA", pauseIndex: "FOLHA 01 / PAUSADA", overIndex: "FOLHA 01 / FINALIZADA",
       startTitle: "A prensa está pronta.", startText: "Encaixe cada peça. Complete uma linha para puxar a próxima prova.",
@@ -47,6 +49,8 @@
       combo: "COMBO", backToBack: "BACK-TO-BACK", lineOne: "LINE", lineMany: "LINES",
       keyboardHint: "ARROWS MOVE <span>/</span> Z X ROTATE <span>/</span> C HOLD <span>/</span> SPACE DROP <span>/</span> P PAUSE",
       start: "PLAY", pause: "PAUSE", resume: "RESUME", restart: "RESTART", drop: "DROP",
+      soundOn: "SOUND: ON", soundOff: "SOUND: OFF", muteSound: "Mute sound", enableSound: "Enable sound",
+      soundError: "Audio is unavailable in this browser.",
       left: "LEFT", right: "RIGHT", down: "DOWN", rotate: "ROTATE",
       startIndex: "SHEET 01 / ON STANDBY", pauseIndex: "SHEET 01 / PAUSED", overIndex: "SHEET 01 / COMPLETE",
       startTitle: "The press is ready.", startText: "Fit each piece. Complete a line to pull the next proof.",
@@ -78,6 +82,8 @@
   nextContext.scale(pixelRatio, pixelRatio);
   const elements = {
     language: document.getElementById("language-select"),
+    sound: document.getElementById("sound-button"),
+    soundNotice: document.getElementById("sound-notice"),
     phase: document.getElementById("phase-label"),
     start: document.getElementById("start-button"),
     overlay: document.getElementById("board-overlay"),
@@ -102,6 +108,8 @@
   let gravityClock = 0;
   let previousFrame = 0;
   let lastShownEvent = null;
+  let soundEnabled = true;
+  let audioContext = null;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const engine = new TetrisEngine();
 
@@ -109,11 +117,54 @@
     return copy[language][key];
   }
 
+  function updateSoundControl() {
+    elements.sound.textContent = t(soundEnabled ? "soundOn" : "soundOff");
+    elements.sound.setAttribute("aria-label", t(soundEnabled ? "muteSound" : "enableSound"));
+    elements.sound.setAttribute("aria-pressed", String(soundEnabled));
+    if (!elements.soundNotice.hidden) elements.soundNotice.textContent = t("soundError");
+  }
+
+  function soundUnavailable() {
+    soundEnabled = false;
+    elements.soundNotice.hidden = false;
+    updateSoundControl();
+  }
+
+  function playSound(kind) {
+    if (!soundEnabled) return;
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) {
+        soundUnavailable();
+        return;
+      }
+      if (!audioContext) audioContext = new AudioContext();
+      if (audioContext.state === "suspended") {
+        audioContext.resume().catch(soundUnavailable);
+      }
+      const frequencies = { start: 440, turn: 520, hold: 330, drop: 160, clear: 660, over: 110 };
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const now = audioContext.currentTime;
+      oscillator.type = "triangle";
+      oscillator.frequency.setValueAtTime(frequencies[kind], now);
+      gain.gain.setValueAtTime(0.055, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(now);
+      oscillator.stop(now + 0.12);
+    } catch (error) {
+      soundUnavailable();
+    }
+  }
+
   function setLanguage(nextLanguage) {
     language = nextLanguage === "en" ? "en" : "pt";
     document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
     elements.language.value = language;
     elements.language.setAttribute("aria-label", t("languageLabel"));
+    updateSoundControl();
     for (const element of document.querySelectorAll("[data-l10n]")) {
       const key = element.dataset.l10n;
       if (copy[language][key]) element.innerHTML = copy[language][key];
@@ -228,6 +279,7 @@
     updateOverlay();
     drawPreviews();
     board.focus({ preventScroll: true });
+    playSound("start");
   }
 
   function handlePrimary() {
@@ -260,13 +312,17 @@
     if (action === "left") engine.move(-1, 0);
     if (action === "right") engine.move(1, 0);
     if (action === "down") engine.softDrop();
-    if (action === "rotateCCW") engine.rotate(-1);
-    if (action === "rotateCW") engine.rotate(1);
-    if (action === "hold") engine.holdPiece();
+    if (action === "rotateCCW" && engine.rotate(-1)) playSound("turn");
+    if (action === "rotateCW" && engine.rotate(1)) playSound("turn");
+    if (action === "hold" && engine.holdPiece()) playSound("hold");
     if (action === "drop") engine.hardDrop();
     if (engine.lastEvent !== previousEvent && engine.lastEvent && engine.lastEvent.lines > 0) {
       clearAt = reducedMotion.matches ? 0 : performance.now();
       clearLines = engine.lastEvent.lines;
+    }
+    if (engine.gameOver) playSound("over");
+    else if (engine.lastEvent !== previousEvent && engine.lastEvent) {
+      playSound(engine.lastEvent.lines > 0 ? "clear" : "drop");
     }
     if (engine.gameOver) phase = "over";
     saveBest();
@@ -428,6 +484,10 @@
           clearAt = reducedMotion.matches ? 0 : now;
           clearLines = engine.lastEvent.lines;
         }
+        if (engine.gameOver) playSound("over");
+        else if (engine.lastEvent !== beforeEvent && engine.lastEvent) {
+          playSound(engine.lastEvent.lines > 0 ? "clear" : "drop");
+        }
         if (engine.gameOver) phase = "over";
         saveBest();
         updateHud();
@@ -459,6 +519,12 @@
   });
 
   elements.start.addEventListener("click", handlePrimary);
+  elements.sound.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    elements.soundNotice.hidden = true;
+    updateSoundControl();
+    if (soundEnabled) playSound("start");
+  });
   elements.overlayButton.addEventListener("click", handlePrimary);
   elements.language.addEventListener("change", (event) => setLanguage(event.target.value));
   board.addEventListener("click", () => board.focus({ preventScroll: true }));
