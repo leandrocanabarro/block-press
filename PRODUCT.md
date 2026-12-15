@@ -20,7 +20,7 @@ A browser-based falling-block game, playable in Portuguese and English.
 
 ## Capabilities and Constraints
 
-- Modern gameplay: SRS rotation and wall kicks, hold, a five-piece queue, ghost piece, hard and soft drop, levels, T-spins, combos, local high score, pause, and touch controls.
+- Modern gameplay: SRS rotation and wall kicks, hold, a three-piece preview, ghost piece, hard and soft drop, levels, T-spins, combos, local high score, pause, and touch controls.
 - The interface has a Portuguese/English language selector.
 - No framework or backend. Optional synthesized audio provides game feedback without a package or external service.
 - Publish as a static site on GitHub Pages using GitHub Actions.

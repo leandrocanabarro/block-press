@@ -35,7 +35,7 @@ Em telas estreitas, use também os botões táteis. O seletor no cabeçalho troc
 
 ## Regras e recursos
 
-O jogo usa saco de sete peças, rotação SRS com wall kicks, reserva, fila de cinco peças, projeção de queda, pontuação, níveis, T-spins, combos e bônus consecutivos. O recorde e o idioma ficam no `localStorage` do navegador. Ao trocar de aba, a partida é pausada.
+O jogo usa saco de sete peças, rotação SRS com wall kicks, reserva, prévia das próximas três peças, projeção de queda, pontuação, níveis, T-spins, combos e bônus consecutivos. O recorde e o idioma ficam no `localStorage` do navegador. Ao trocar de aba, a partida é pausada.
 
 ## Testes
 
