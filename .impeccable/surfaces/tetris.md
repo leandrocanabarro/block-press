@@ -5,7 +5,7 @@
 - **Job and audience:** Give browser players a fast, legible falling-block session. The specific audience is unconfirmed; the experience must work for first-time and returning players.
 - **Outcome and proof:** Players can start, understand the current state, and control a complete falling-block game. The playable board and responsive controls demonstrate the product.
 - **Scope and boundaries:** Static HTML, CSS, and vanilla JavaScript; PT/EN; desktop keyboard and mobile touch; synthesized optional audio; no server or framework.
-- **States and interaction:** Ready, playing, paused, and game over. Hold, a five-piece queue, SRS movement/rotation, ghost piece, drops, scoring, levels, T-spins, combos, local best, and responsive controls.
+- **States and interaction:** Ready, playing, paused, and game over. Hold, a three-piece preview, SRS movement/rotation, ghost piece, drops, scoring, levels, T-spins, combos, local best, and responsive controls.
 - **Constraints:** Deploy on GitHub Pages through Actions. Audience details and accessibility requirements beyond responsive, keyboard-operable controls remain open.
 
 ## Direction contract
@@ -16,7 +16,7 @@
 
 **STORY:** The player sees the next piece, places the current one, and watches the composition resolve. A short proof-pull motion marks a cleared line; every other control gives immediate, literal feedback. PT/EN labels share the same hierarchy and fit without clipping.
 
-**FIRST VIEWPORT:** At desktop size, the board owns the center of the first screen, with Hold on one side and score, level, lines, and the five-piece queue on the other. The start action and language selector remain visible above it. On narrow screens, the same information reorders around the board and touch controls move within thumb reach.
+**FIRST VIEWPORT:** On desktop, the board is centered between Hold and level/lines on the left and score and the three-piece preview on the right. The start action and language selector appear above the game. On narrow screens, the board comes first, the supporting information moves below it, and touch controls appear beneath the game. The desktop keyboard legend is hidden at that breakpoint, while keyboard input remains available.
 
 **FORM:** One-page, code-led play surface, manually selected and approved by the user; no concept-seed ordering or reference is claimed. seed: none (unavailable). The signature interaction is a brief, paper-like pull across a cleared row, with reduced-motion support. The main risk is theme overpowering play; crisp silhouettes, strong contrast, and a stable grid take priority.
 
