@@ -2,6 +2,14 @@
 
 Um jogo de Tetris para navegador, em português e inglês, com visual inspirado em uma prensa tipográfica. Feito com HTML, CSS e JavaScript, sem framework ou servidor.
 
+![Block Press durante uma partida, com tabuleiro, pontuação e próximas peças](assets/screenshot.png)
+
+## Instalar no celular
+
+Abra o site publicado em HTTPS. No Android, use a opção **Instalar app** ou **Adicionar à tela inicial** no menu do navegador. No iPhone, abra no Safari e escolha **Compartilhar → Adicionar à Tela de Início**. Os nomes das opções podem variar conforme o navegador e a versão do sistema.
+
+Depois da primeira visita online e da instalação do suporte offline, o jogo pode ser aberto sem conexão. Recorde e idioma continuam armazenados no dispositivo. A instalação e o uso offline dependem do suporte do navegador; `localhost` também permite testar o service worker.
+
 ## Jogar localmente
 
 Na raiz do projeto, inicie um servidor estático, por exemplo:

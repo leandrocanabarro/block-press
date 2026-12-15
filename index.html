@@ -7,15 +7,21 @@
     <meta name="description" content="Um jogo de Tetris em uma prensa tipográfica em movimento.">
     <title>Block Press — Tetris</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Block Press">
     <link rel="stylesheet" href="styles.css">
     <script defer src="game.js"></script>
     <script defer src="app.js"></script>
+    <script defer src="pwa.js"></script>
   </head>
   <body>
     <div class="page-wrap">
       <header class="masthead">
         <a class="wordmark" href="./" aria-label="Block Press — início">
-          <span class="wordmark-mark" aria-hidden="true">B</span>
+          <img class="wordmark-mark" src="favicon.svg" alt="">
           <span class="wordmark-text">BLOCK<span>PRESS</span></span>
         </a>
         <div class="edition" data-l10n="edition">EDIÇÃO DE JOGO 01</div>

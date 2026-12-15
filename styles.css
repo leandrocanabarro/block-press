@@ -84,13 +84,8 @@ a:focus-visible {
 .wordmark-mark {
   width: 30px;
   height: 30px;
-  display: grid;
-  place-items: center;
-  color: var(--white);
-  background: var(--blue);
-  font-size: 19px;
-  font-weight: 900;
-  line-height: 1;
+  display: block;
+  flex-shrink: 0;
 }
 
 .wordmark-text {
