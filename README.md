@@ -25,13 +25,13 @@ Abra [http://localhost:8000](http://localhost:8000). Não é necessário instala
 | Ação | Teclado |
 | --- | --- |
 | Mover | Setas esquerda e direita |
-| Descer | Seta para baixo |
-| Girar | X ou seta para cima (horário); Z (anti-horário) |
-| Guardar peça | C ou Shift |
-| Soltar | Espaço |
-| Pausar ou retomar | P ou Esc |
+| Descer uma linha | Toque na seta para baixo |
+| Girar | Seta para cima (horário) |
+| Guardar peça | H |
+| Soltar | Segure a seta para baixo por 0,3 segundo |
+| Pausar ou retomar | P |
 
-Em telas estreitas, use também os botões táteis. O seletor no cabeçalho troca o idioma; o botão de som ativa ou silencia os efeitos. Os efeitos são sintetizados com a Web Audio API após uma interação, sem arquivos de áudio ou pacote adicional. Se o navegador não oferecer áudio, o jogo continua funcionando em silêncio.
+Em telas estreitas, use também os botões táteis. O seletor no cabeçalho troca o idioma; o botão de som ativa ou silencia os efeitos, incluindo um som futurista ao eliminar linhas. Os efeitos são sintetizados com a Web Audio API após uma interação, sem arquivos de áudio ou pacote adicional. Se o navegador não oferecer áudio, o jogo continua funcionando em silêncio.
 
 ## Regras e recursos
 

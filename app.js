@@ -17,12 +17,12 @@
       eyebrow: "A PRÓXIMA IMPRESSÃO É SUA", titleLineOne: "COMPONHA.", titleLineTwo: "SOLTE.",
       introNote: "Uma peça por vez. Encaixe as formas, limpe as linhas e mantenha a prensa em movimento.",
       pressLabel: "PRENSA", ready: "PRONTA", playing: "EM MOVIMENTO", paused: "PAUSADA", gameOver: "FIM DE JOGO",
-      boardSpec: "10 COLUNAS / 20 LINHAS", hold: "RESERVA", holdHint: "Pressione C para guardar",
+      boardSpec: "10 COLUNAS / 20 LINHAS", hold: "RESERVA", holdHint: "Pressione H para guardar",
       level: "NÍVEL", lines: "LINHAS", score: "PONTOS", best: "RECORDE", next: "NA SEQUÊNCIA",
       boardCaption: "FORMA EM PROGRESSO",
       tSpin: "T-SPIN", tSpinMini: "T-SPIN MINI", fourLines: "4 LINHAS",
       combo: "COMBO", backToBack: "SEGUIDO", lineOne: "LINHA", lineMany: "LINHAS",
-      keyboardHint: "SETAS MOVER <span>/</span> Z X GIRAR <span>/</span> C RESERVA <span>/</span> ESPAÇO SOLTAR <span>/</span> P PAUSAR",
+      keyboardHint: "← → MOVER <span>/</span> ↑ GIRAR <span>/</span> ↓ DESCER · SEGURE PARA SOLTAR <span>/</span> H RESERVA <span>/</span> P PAUSAR",
       start: "JOGAR", pause: "PAUSAR", resume: "RETOMAR", restart: "RECOMEÇAR", drop: "SOLTAR",
       soundOn: "SOM: LIGADO", soundOff: "SOM: DESLIGADO", muteSound: "Desativar som", enableSound: "Ativar som",
       soundError: "O áudio não está disponível neste navegador.",
@@ -33,7 +33,7 @@
       overTitle: "Prova concluída.", overText: "Pontuação final: {score}. Mais uma rodada?",
       overlayStart: "COMEÇAR A JOGAR", overlayResume: "VOLTAR AO JOGO", overlayRestart: "NOVA RODADA",
       footerNote: "FEITO PARA A PRÓXIMA JOGADA", storageError: "O recorde local não está disponível neste navegador.",
-      boardAria: "Tabuleiro do Block Press. Use as setas para mover, Z e X para girar, C para guardar, espaço para soltar e P para pausar.",
+      boardAria: "Tabuleiro do Block Press. Use as setas esquerda e direita para mover, cima para girar e baixo para descer; segure baixo para soltar. H guarda a peça e P pausa o jogo.",
       holdAria: "Peça guardada", nextAria: "Próximas três peças",
       actionNames: { left: "Mover para a esquerda", right: "Mover para a direita", down: "Descer peça", rotateCCW: "Girar para a esquerda", rotateCW: "Girar para a direita", hold: "Guardar peça", drop: "Soltar peça", pause: "Pausar jogo" }
     },
@@ -42,12 +42,12 @@
       eyebrow: "THE NEXT IMPRESSION IS YOURS", titleLineOne: "COMPOSE.", titleLineTwo: "RELEASE.",
       introNote: "One piece at a time. Fit the shapes, clear the lines, and keep the press moving.",
       pressLabel: "PRESS", ready: "READY", playing: "IN MOTION", paused: "PAUSED", gameOver: "GAME OVER",
-      boardSpec: "10 COLUMNS / 20 ROWS", hold: "HOLD", holdHint: "Press C to hold",
+      boardSpec: "10 COLUMNS / 20 ROWS", hold: "HOLD", holdHint: "Press H to hold",
       level: "LEVEL", lines: "LINES", score: "SCORE", best: "BEST", next: "UP NEXT",
       boardCaption: "FORM IN PROGRESS",
       tSpin: "T-SPIN", tSpinMini: "T-SPIN MINI", fourLines: "4 LINES",
       combo: "COMBO", backToBack: "BACK-TO-BACK", lineOne: "LINE", lineMany: "LINES",
-      keyboardHint: "ARROWS MOVE <span>/</span> Z X ROTATE <span>/</span> C HOLD <span>/</span> SPACE DROP <span>/</span> P PAUSE",
+      keyboardHint: "← → MOVE <span>/</span> ↑ ROTATE <span>/</span> ↓ DOWN · HOLD TO DROP <span>/</span> H HOLD <span>/</span> P PAUSE",
       start: "PLAY", pause: "PAUSE", resume: "RESUME", restart: "RESTART", drop: "DROP",
       soundOn: "SOUND: ON", soundOff: "SOUND: OFF", muteSound: "Mute sound", enableSound: "Enable sound",
       soundError: "Audio is unavailable in this browser.",
@@ -58,7 +58,7 @@
       overTitle: "Proof complete.", overText: "Final score: {score}. One more round?",
       overlayStart: "START PLAYING", overlayResume: "RETURN TO GAME", overlayRestart: "NEW ROUND",
       footerNote: "MADE FOR THE NEXT MOVE", storageError: "Local records are unavailable in this browser.",
-      boardAria: "Block Press board. Use the arrow keys to move, Z and X to rotate, C to hold, Space to drop, and P to pause.",
+      boardAria: "Block Press board. Use left and right arrows to move, up to rotate, and down to descend; hold down to drop. H holds the piece and P pauses the game.",
       holdAria: "Held piece", nextAria: "Next three pieces",
       actionNames: { left: "Move left", right: "Move right", down: "Drop piece one row", rotateCCW: "Rotate counterclockwise", rotateCW: "Rotate clockwise", hold: "Hold piece", drop: "Hard drop", pause: "Pause game" }
     }
@@ -148,14 +148,22 @@
       const oscillator = audioContext.createOscillator();
       const gain = audioContext.createGain();
       const now = audioContext.currentTime;
-      oscillator.type = "triangle";
+      oscillator.type = kind === "clear" ? "sine" : "triangle";
       oscillator.frequency.setValueAtTime(frequencies[kind], now);
-      gain.gain.setValueAtTime(0.055, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      if (kind === "clear") {
+        oscillator.frequency.exponentialRampToValueAtTime(1400, now + 0.1);
+        oscillator.frequency.exponentialRampToValueAtTime(900, now + 0.24);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.055, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      } else {
+        gain.gain.setValueAtTime(0.055, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      }
       oscillator.connect(gain);
       gain.connect(audioContext.destination);
       oscillator.start(now);
-      oscillator.stop(now + 0.12);
+      oscillator.stop(now + (kind === "clear" ? 0.24 : 0.12));
     } catch (error) {
       soundUnavailable();
     }
@@ -285,6 +293,7 @@
   }
 
   function handlePrimary() {
+    cancelDownHold();
     if (phase === "ready" || phase === "over") {
       startGame();
     } else if (phase === "paused") {
@@ -298,6 +307,7 @@
   }
 
   function togglePause() {
+    cancelDownHold();
     if (phase === "playing") phase = "paused";
     else if (phase === "paused") phase = "playing";
     else return;
@@ -310,6 +320,7 @@
       return;
     }
     if (phase !== "playing") return;
+    if (action === "hold" || action === "drop" || action === "down") cancelDownHold();
     const previousEvent = engine.lastEvent;
     if (action === "left") engine.move(-1, 0);
     if (action === "right") engine.move(1, 0);
@@ -480,7 +491,10 @@
       if (gravityClock >= gravityInterval()) {
         gravityClock %= gravityInterval();
         const beforeEvent = engine.lastEvent;
-        if (!engine.move(0, 1)) engine.lock();
+        if (!engine.move(0, 1)) {
+          cancelDownHold();
+          engine.lock();
+        }
         if (engine.lastEvent !== beforeEvent && engine.lastEvent && engine.lastEvent.lines > 0) {
           clearAt = reducedMotion.matches ? 0 : now;
           clearLines = engine.lastEvent.lines;
@@ -501,22 +515,52 @@
   }
 
   const keyActions = {
-    ArrowLeft: "left", ArrowRight: "right", ArrowDown: "down",
-    ArrowUp: "rotateCW", x: "rotateCW", X: "rotateCW", z: "rotateCCW", Z: "rotateCCW",
-    c: "hold", C: "hold", Shift: "hold", " ": "drop"
+    ArrowLeft: "left", ArrowRight: "right", ArrowUp: "rotateCW",
+    h: "hold", H: "hold"
   };
+  const downHoldDelay = 300;
+  let downKeyHeld = false;
+  let downHoldTimer = null;
+
+  function cancelDownHold() {
+    if (downHoldTimer !== null) clearTimeout(downHoldTimer);
+    downHoldTimer = null;
+  }
 
   window.addEventListener("keydown", (event) => {
     if (event.target.closest("button, select, input, textarea")) return;
-    if (event.key === "p" || event.key === "P" || event.key === "Escape") {
+    if (event.key === "p" || event.key === "P") {
       event.preventDefault();
       perform("pause");
+      return;
+    }
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      if (downKeyHeld || event.repeat) return;
+      downKeyHeld = true;
+      if (phase === "playing") {
+        downHoldTimer = setTimeout(() => {
+          downHoldTimer = null;
+          perform("drop");
+        }, downHoldDelay);
+      }
       return;
     }
     const action = keyActions[event.key];
     if (!action) return;
     event.preventDefault();
     perform(action);
+  });
+
+  window.addEventListener("keyup", (event) => {
+    if (event.key !== "ArrowDown") return;
+    const shouldDescend = downHoldTimer !== null && !event.target.closest("button, select, input, textarea");
+    cancelDownHold();
+    downKeyHeld = false;
+    if (shouldDescend) {
+      event.preventDefault();
+      perform("down");
+    }
   });
 
   elements.start.addEventListener("click", handlePrimary);
@@ -564,12 +608,21 @@
   });
 
   window.addEventListener("blur", () => {
+    cancelDownHold();
+    downKeyHeld = false;
     for (const button of activeRepeats.keys()) stopRepeat(button);
   });
+  document.addEventListener("focusin", (event) => {
+    if (event.target.closest("button, select, input, textarea")) cancelDownHold();
+  });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden && phase === "playing") {
-      phase = "paused";
-      updateOverlay();
+    if (document.hidden) {
+      cancelDownHold();
+      downKeyHeld = false;
+      if (phase === "playing") {
+        phase = "paused";
+        updateOverlay();
+      }
     }
   });
 
