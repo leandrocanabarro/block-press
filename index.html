@@ -68,7 +68,7 @@
                 <div class="piece-window hold-window">
                   <canvas id="hold-canvas" width="160" height="112" aria-label="Peça guardada"></canvas>
                 </div>
-                <p class="rail-hint" data-l10n="holdHint">Pressione C para guardar</p>
+                <p class="rail-hint" data-l10n="holdHint">Pressione H para guardar</p>
               </section>
 
               <section class="rail-section compact-stat">
@@ -84,7 +84,7 @@
             <section class="board-column" aria-label="Área de jogo">
               <div class="board-frame">
                 <canvas id="game-board" width="320" height="640" tabindex="0" role="img"
-                  aria-label="Tabuleiro do Block Press. Use as setas para mover, Z e X para girar, C para guardar, espaço para soltar e P para pausar."></canvas>
+                  aria-label="Tabuleiro do Block Press. Use as setas esquerda e direita para mover, cima para girar e baixo para descer; segure baixo para soltar. H guarda a peça e P pausa o jogo."></canvas>
                 <div class="board-overlay" id="board-overlay">
                   <p class="overlay-index" id="overlay-index">FOLHA 01 / EM ESPERA</p>
                   <h2 id="overlay-title">A prensa<br>está pronta.</h2>
@@ -126,7 +126,7 @@
           </div>
 
           <div class="game-footer">
-            <p class="keyboard-hint" data-l10n="keyboardHint">SETAS MOVER <span>/</span> Z X GIRAR <span>/</span> C RESERVA <span>/</span> ESPAÇO SOLTAR <span>/</span> P PAUSAR</p>
+            <p class="keyboard-hint" data-l10n="keyboardHint">← → MOVER <span>/</span> ↑ GIRAR <span>/</span> ↓ DESCER · SEGURE PARA SOLTAR <span>/</span> H RESERVA <span>/</span> P PAUSAR</p>
             <p class="session-label" id="storage-note" hidden></p>
           </div>
         </section>
