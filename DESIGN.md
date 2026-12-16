@@ -18,7 +18,8 @@ The hierarchy is built from compact uppercase labels, assertive oversized headin
 ## Layout and components
 
 - A wide masthead and headline lead into a three-column game layout: hold/level, centered board, score/queue.
-- On narrow screens the board moves first, side information reflows below it, and touch controls appear in thumb-sized rows.
+- On narrow screens the board moves first, side information reflows below it, and touch controls appear in thumb-sized rows. The desktop keyboard legend is hidden, but keyboard input remains available.
+- The next-piece preview shows three pieces on desktop and mobile. Its canvas scales proportionally to avoid clipping or distorting pieces, including on high-density screens.
 - Rules are square, full-width, and used to separate information. Hold and queue are paper fields; dashboard cards and nested panels are avoided.
 - The game uses a 10-by-20 visible grid with a two-row spawn buffer.
 

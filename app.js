@@ -34,7 +34,7 @@
       overlayStart: "COMEÇAR A JOGAR", overlayResume: "VOLTAR AO JOGO", overlayRestart: "NOVA RODADA",
       footerNote: "FEITO PARA A PRÓXIMA JOGADA", storageError: "O recorde local não está disponível neste navegador.",
       boardAria: "Tabuleiro do Block Press. Use as setas para mover, Z e X para girar, C para guardar, espaço para soltar e P para pausar.",
-      holdAria: "Peça guardada", nextAria: "Próximas cinco peças",
+      holdAria: "Peça guardada", nextAria: "Próximas três peças",
       actionNames: { left: "Mover para a esquerda", right: "Mover para a direita", down: "Descer peça", rotateCCW: "Girar para a esquerda", rotateCW: "Girar para a direita", hold: "Guardar peça", drop: "Soltar peça", pause: "Pausar jogo" }
     },
     en: {
@@ -59,12 +59,14 @@
       overlayStart: "START PLAYING", overlayResume: "RETURN TO GAME", overlayRestart: "NEW ROUND",
       footerNote: "MADE FOR THE NEXT MOVE", storageError: "Local records are unavailable in this browser.",
       boardAria: "Block Press board. Use the arrow keys to move, Z and X to rotate, C to hold, Space to drop, and P to pause.",
-      holdAria: "Held piece", nextAria: "Next five pieces",
+      holdAria: "Held piece", nextAria: "Next three pieces",
       actionNames: { left: "Move left", right: "Move right", down: "Drop piece one row", rotateCCW: "Rotate counterclockwise", rotateCW: "Rotate clockwise", hold: "Hold piece", drop: "Hard drop", pause: "Pause game" }
     }
   };
 
   const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  const nextPreviewCount = 3;
+  const nextRowHeight = 60;
   const board = document.getElementById("game-board");
   board.width = 320 * pixelRatio;
   board.height = 640 * pixelRatio;
@@ -73,7 +75,7 @@
   holdCanvas.height = 112 * pixelRatio;
   const nextCanvas = document.getElementById("next-canvas");
   nextCanvas.width = 160 * pixelRatio;
-  nextCanvas.height = 300 * pixelRatio;
+  nextCanvas.height = nextRowHeight * nextPreviewCount * pixelRatio;
   const boardContext = board.getContext("2d");
   const holdContext = holdCanvas.getContext("2d");
   const nextContext = nextCanvas.getContext("2d");
@@ -447,9 +449,8 @@
     holdContext.clearRect(0, 0, holdCanvas.width, holdCanvas.height);
     if (engine.hold) drawPreviewPiece(holdContext, engine.hold, 80, 0, 23, holdCanvas.height);
     nextContext.clearRect(0, 0, nextCanvas.width, nextCanvas.height);
-    const rowHeight = nextCanvas.height / 5;
-    engine.queue.slice(0, 5).forEach((type, index) => {
-      const y = index * rowHeight;
+    engine.queue.slice(0, nextPreviewCount).forEach((type, index) => {
+      const y = index * nextRowHeight;
       if (index > 0) {
         nextContext.strokeStyle = "#d9d3c7";
         nextContext.lineWidth = 1;
@@ -462,8 +463,8 @@
       nextContext.font = "10px Arial, sans-serif";
       nextContext.textAlign = "left";
       nextContext.textBaseline = "middle";
-      nextContext.fillText(String(index + 1).padStart(2, "0"), 5, y + rowHeight / 2);
-      drawPreviewPiece(nextContext, type, 83, y, 15, rowHeight);
+      nextContext.fillText(String(index + 1).padStart(2, "0"), 5, y + nextRowHeight / 2);
+      drawPreviewPiece(nextContext, type, 83, y, 15, nextRowHeight);
     });
   }
 
